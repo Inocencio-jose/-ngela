@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inocêncio & Ângela — Nosso Amor</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Configuração de cores personalizadas -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rose: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+            },
+            amber: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Animações e estilos personalizados -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    [data-animate].visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .fade-in {
+      animation: fadeIn 1.5s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #fbbf24 0%, #f43f5e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .heart-pulse {
+      animation: heartPulse 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(244, 63, 94, 0.3);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white">
+  
+  <!-- Música de fundo -->
+  <audio id="bgMusic" loop>
+    <source src="audio/soft-piano.mp3" type="audio/*" />
+    Seu navegador não suporta áudio HTML5.
+  </audio>
+
+  <!-- Partículas decorativas -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none opacity-20">
+    <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-rose-500 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-400 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- HEADER / HERO -->
+  <header class="relative min-h-screen flex flex-col justify-center items-center text-center px-4 sm:px-6 md:px-8">
+    <div class="fade-in space-y-6">
+      <div class="float mb-4">
+        <span class="text-6xl md:text-8xl heart-pulse">💕</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-serif gradient-text mb-4 px-2">
+        Inocêncio José<br/>
+        <span class="text-3xl sm:text-4xl md:text-5xl">💍</span><br/>
+        Ângela David
+      </h1>
+      <p class="text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-300 mb-8">Um amor que escolheu existir</p>
+      <button id="startBtn" class="bg-gradient-to-r from-amber-400 to-rose-500 text-white px-8 py-4 rounded-full font-semibold text-lg hover:scale-105 transition-transform shadow-lg hover:shadow-2xl">
+        ✨ Começar Nossa História
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="relative space-y-32 px-4 sm:px-6 md:px-12 lg:px-20 py-20">
+
+    <!-- Linha do Tempo -->
+    <section data-animate class="max-w-4xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif gradient-text mb-12 text-center">Nossa Jornada</h2>
+      <div class="space-y-8">
+        <div class="flex flex-col md:flex-row items-center gap-6 card-hover bg-gray-800/50 backdrop-blur p-6 rounded-2xl">
+          <div class="text-5xl">🌟</div>
+          <div class="flex-1 text-center md:text-left">
+            <h3 class="text-2xl font-serif text-amber-400 mb-2">O Primeiro Olhar</h3>
+            <p class="text-gray-300 text-base sm:text-lg">Quando nossos olhos se encontraram pela primeira vez, o mundo parou. Naquele momento, eu soube que algo especial estava começando.</p>
+          </div>
+        </div>
+        
+        <div class="flex flex-col md:flex-row-reverse items-center gap-6 card-hover bg-gray-800/50 backdrop-blur p-6 rounded-2xl">
+          <div class="text-5xl">💝</div>
+          <div class="flex-1 text-center md:text-right">
+            <h3 class="text-2xl font-serif text-rose-500 mb-2">O Primeiro Sorriso</h3>
+            <p class="text-gray-300 text-base sm:text-lg">Teu sorriso iluminou meus dias mais escuros. Foi nesse momento que percebi: quero ver esse sorriso todos os dias da minha vida.</p>
+          </div>
+        </div>
+        
+        <div class="flex flex-col md:flex-row items-center gap-6 card-hover bg-gray-800/50 backdrop-blur p-6 rounded-2xl">
+          <div class="text-5xl">🌹</div>
+          <div class="flex-1 text-center md:text-left">
+            <h3 class="text-2xl font-serif text-amber-400 mb-2">A Conexão</h3>
+            <p class="text-gray-300 text-base sm:text-lg">Conversas que duravam horas, silêncios que diziam tudo. Descobri em ti não apenas amor, mas uma alma gêmea.</p>
+          </div>
+        </div>
+        
+        <div class="flex flex-col md:flex-row-reverse items-center gap-6 card-hover bg-gray-800/50 backdrop-blur p-6 rounded-2xl">
+          <div class="text-5xl">💫</div>
+          <div class="flex-1 text-center md:text-right">
+            <h3 class="text-2xl font-serif text-rose-500 mb-2">Este Momento</h3>
+            <p class="text-gray-300 text-base sm:text-lg">Agora, com o coração cheio de certezas, escrevo estas palavras para ti, meu amor, minha escolha, meu para sempre.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carta de Amor -->
+    <section data-animate class="max-w-4xl mx-auto">
+      <div class="bg-gradient-to-br from-gray-800/80 to-gray-900/80 backdrop-blur-lg p-8 sm:p-12 rounded-3xl shadow-2xl border border-rose-500/20">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif gradient-text mb-8 text-center">Uma Carta Para Ti, Ângela</h2>
+        <div class="space-y-6 text-base sm:text-lg lg:text-xl leading-relaxed text-gray-200">
+          <p class="first-letter:text-6xl first-letter:font-serif first-letter:text-amber-400 first-letter:float-left first-letter:mr-3">
+            Ângela David, entre milhões de pessoas neste mundo imenso, foi o teu nome que o meu coração aprendeu a chamar em silêncio. Não foi por acaso. Foi escolha. Foi destino. Foi amor.
+          </p>
+          <p>
+            Cada dia contigo é uma nova página escrita com ternura. Aprendi que amar não é apenas sentir, mas escolher. E todos os dias, eu escolho-te. Escolho o teu sorriso quando acordo, a tua voz quando o mundo fica pesado, o teu abraço quando preciso de paz.
+          </p>
+          <p>
+            Prometo-te respeito, mesmo quando discordarmos. Prometo-te paciência, mesmo quando o cansaço chegar. Prometo-te verdade, mesmo quando for difícil. E prometo-te amor, todos os dias, de todas as formas possíveis.
+          </p>
+          <p class="text-center italic text-amber-400 text-xl sm:text-2xl font-serif pt-4">
+            "Contigo, descobri que o amor não é perfeito, mas é real. E isso é ainda mais bonito."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Versos Poéticos -->
+    <section data-animate class="max-w-6xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif gradient-text mb-12 text-center">Versos do Coração</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div class="card-hover bg-gradient-to-br from-rose-900/30 to-rose-800/20 backdrop-blur p-6 sm:p-8 rounded-2xl border border-rose-500/20">
+          <div class="text-4xl mb-4">❤️</div>
+          <h3 class="font-serif text-2xl text-amber-400 mb-3">Amor</h3>
+          <p class="text-gray-300 text-base sm:text-lg">Se amar fosse um lugar, eu moraria no teu abraço. Se fosse um tempo, seria para sempre.</p>
+        </div>
+        
+        <div class="card-hover bg-gradient-to-br from-amber-900/30 to-amber-800/20 backdrop-blur p-6 sm:p-8 rounded-2xl border border-amber-500/20">
+          <div class="text-4xl mb-4">🌙</div>
+          <h3 class="font-serif text-2xl text-rose-400 mb-3">Calma</h3>
+          <p class="text-gray-300 text-base sm:text-lg">O mundo pode ser barulho, mas contigo tudo fica calmo. És meu silêncio favorito.</p>
+        </div>
+        
+        <div class="card-hover bg-gradient-to-br from-purple-900/30 to-purple-800/20 backdrop-blur p-6 sm:p-8 rounded-2xl border border-purple-500/20">
+          <div class="text-4xl mb-4">✨</div>
+          <h3 class="font-serif text-2xl text-amber-400 mb-3">Luz</h3>
+          <p class="text-gray-300 text-base sm:text-lg">És a luz que guia meus passos, a estrela que ilumina minhas noites mais escuras.</p>
+        </div>
+        
+        <div class="card-hover bg-gradient-to-br from-pink-900/30 to-pink-800/20 backdrop-blur p-6 sm:p-8 rounded-2xl border border-pink-500/20">
+          <div class="text-4xl mb-4">🌺</div>
+          <h3 class="font-serif text-2xl text-rose-400 mb-3">Beleza</h3>
+          <p class="text-gray-300 text-base sm:text-lg">A tua beleza não está apenas no que vejo, mas no que sinto quando estou contigo.</p>
+        </div>
+        
+        <div class="card-hover bg-gradient-to-br from-blue-900/30 to-blue-800/20 backdrop-blur p-6 sm:p-8 rounded-2xl border border-blue-500/20">
+          <div class="text-4xl mb-4">🌊</div>
+          <h3 class="font-serif text-2xl text-amber-400 mb-3">Profundidade</h3>
+          <p class="text-gray-300 text-base sm:text-lg">Como o oceano, meu amor por ti é profundo, vasto e eterno. Sem fim à vista.</p>
+        </div>
+        
+        <div class="card-hover bg-gradient-to-br from-green-900/30 to-green-800/20 backdrop-blur p-6 sm:p-8 rounded-2xl border border-green-500/20">
+          <div class="text-4xl mb-4">🌱</div>
+          <h3 class="font-serif text-2xl text-rose-400 mb-3">Crescimento</h3>
+          <p class="text-gray-300 text-base sm:text-lg">Juntos crescemos, como árvores que entrelaçam raízes. Mais fortes, mais vivos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Razões do Amor -->
+    <section data-animate class="max-w-5xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif gradient-text mb-12 text-center">Por Que Te Amo</h2>
+      <div class="bg-gray-800/50 backdrop-blur-lg rounded-3xl p-8 sm:p-12 border border-amber-500/20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-base sm:text-lg text-gray-300">
+          <div class="flex items-start gap-4">
+            <span class="text-2xl">💖</span>
+            <p>Pelo teu sorriso que transforma dias cinzentos em arco-íris</p>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="text-2xl">🌟</span>
+            <p>Pela tua força que me inspira a ser melhor a cada dia</p>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="text-2xl">🦋</span>
+            <p>Pela tua delicadeza que torna o mundo mais suave</p>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="text-2xl">🎵</span>
+            <p>Pela tua voz que é a música mais bonita que já ouvi</p>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="text-2xl">🌈</span>
+            <p>Pelos teus sonhos que me fazem querer construir um futuro</p>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="text-2xl">⭐</span>
+            <p>Por simplesmente seres tu, única e irreplicável</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compromisso -->
+    <section data-animate class="text-center max-w-3xl mx-auto">
+      <div class="bg-gradient-to-br from-rose-900/40 to-amber-900/40 backdrop-blur-lg rounded-3xl p-8 sm:p-12 border-2 border-rose-500/30 shadow-2xl">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif gradient-text mb-8">Minha Promessa</h2>
+        <div class="space-y-6 text-base sm:text-lg lg:text-xl text-gray-200 leading-relaxed">
+          <p>
+            Diante do tempo, da distância e do mundo inteiro, eu escolho respeitar-te, honrar-te e amar-te.
+          </p>
+          <p>
+            Prometo ser teu porto seguro nas tempestades e tua companhia nas calmarias. Prometo celebrar tuas vitórias como minhas e dividir teus fardos como nossos.
+          </p>
+          <p class="font-serif text-xl sm:text-2xl text-amber-400 italic">
+            Prometo escolher-te, todos os dias, pelo resto da minha vida.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Espaço do "SIM" -->
+    <section data-animate class="text-center max-w-2xl mx-auto">
+      <div class="bg-gray-800/80 backdrop-blur-lg rounded-3xl p-8 sm:p-12 border border-rose-500/30">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif gradient-text mb-8">Ângela, Aceitas Caminhar Comigo?</h2>
+        <p class="text-lg sm:text-xl text-gray-300 mb-10">Aceitas construir esta história ao meu lado, dia após dia, sonho após sonho?</p>
+        <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center">
+          <button onclick="endMessage(true)" class="w-full sm:w-auto bg-gradient-to-r from-rose-500 to-pink-500 text-white px-8 sm:px-10 py-4 rounded-full font-semibold text-lg hover:scale-105 transition-transform shadow-lg hover:shadow-2xl">
+            💖 Sim, Aceito!
+          </button>
+          <button onclick="endMessage(false)" class="w-full sm:w-auto bg-gradient-to-r from-amber-500 to-orange-500 text-white px-8 sm:px-10 py-4 rounded-full font-semibold text-lg hover:scale-105 transition-transform shadow-lg hover:shadow-2xl">
+            🌸 Preciso Pensar
+          </button>
+        </div>
+        <div id="finalText" class="mt-8 text-xl sm:text-2xl font-serif gradient-text min-h-[2rem]"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative text-center text-sm text-gray-500 py-12 mt-20 border-t border-gray-800">
+    <p class="mb-2">Criado com amor por Inocêncio José para Ângela David 💕</p>
+    <p class="text-xs text-gray-600">Dezembro de 2025</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Tocar música após clicar
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const music = document.getElementById("bgMusic");
+      music.play().catch(e => console.log("Áudio bloqueado pelo navegador"));
+      
+      // Scroll suave para o conteúdo
+      setTimeout(() => {
+        window.scrollTo({ 
+          top: window.innerHeight, 
+          behavior: "smooth" 
+        });
+      }, 300);
+    });
+
+    // Animação de scroll com Intersection Observer
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add("visible");
+          }, index * 100);
+        }
+      });
+    }, observerOptions);
+    
+    document.querySelectorAll("[data-animate]").forEach(el => observer.observe(el));
+
+    // Resposta final com animação
+    function endMessage(answer) {
+      const finalText = document.getElementById("finalText");
+      const msg = answer 
+        ? "O meu coração sorri com o teu Sim! ❤️✨ Obrigado por escolheres caminhar comigo nesta jornada chamada vida." 
+        : "Respeito o teu tempo e o teu coração. Estarei aqui, sempre. 💕";
+      
+      finalText.style.opacity = "0";
+      setTimeout(() => {
+        finalText.textContent = msg;
+        finalText.style.transition = "opacity 1s ease-in";
+        finalText.style.opacity = "1";
+        
+        // Confetes se resposta for sim
+        if (answer) {
+          createConfetti();
+        }
+      }, 200);
+    }
+    
+    // Função de confetes
+    function createConfetti() {
+      const colors = ['#f43f5e', '#fbbf24', '#fff', '#e11d48', '#f59e0b'];
+      const confettiCount = 50;
+      
+      for (let i = 0; i < confettiCount; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.style.position = 'fixed';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.top = '-10px';
+          confetti.style.width = '10px';
+          confetti.style.height = '10px';
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.opacity = '0.8';
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+          confetti.style.pointerEvents = 'none';
+          confetti.style.zIndex = '9999';
+          
+          document.body.appendChild(confetti);
+          
+          const duration = 3000 + Math.random() * 2000;
+          const startTime = Date.now();
+          const startLeft = parseFloat(confetti.style.left);
+          
+          function animate() {
+            const elapsed = Date.now() - startTime;
+            const progress = elapsed / duration;
+            
+            if (progress < 1) {
+              confetti.style.top = (progress * (window.innerHeight + 50)) + 'px';
+              confetti.style.left = startLeft + (Math.sin(progress * 5) * 50) + '%';
+              confetti.style.opacity = 0.8 - (progress * 0.8);
+              confetti.style.transform = `rotate(${progress * 360 * 3}deg)`;
+              requestAnimationFrame(animate);
+            } else {
+              confetti.remove();
+            }
+          }
+          
+          animate();
+        }, i * 50);
+      }
+    }
+    
+    // Parallax suave no scroll
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const parallaxElements = document.querySelectorAll('.fixed');
+      
+      parallaxElements.forEach(el => {
+        const speed = 0.5;
+        el.style.transform = `translateY(${scrolled * speed}px)`;
+      });
+    });
+  </script>
+
+</body>
+</html>
